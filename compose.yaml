@@ -1,11 +1,10 @@
 services:
   comfyui:
     image: mmartial/comfyui-nvidia-docker:latest
-    container_name: comfyui
     restart: unless-stopped
 
     ports:
-      - "8188:8188"
+      - "8189:8188"
 
     volumes:
       - ./data:/basedir
