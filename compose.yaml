@@ -1,0 +1,30 @@
+services:
+  comfyui:
+    image: mmartial/comfyui-nvidia-docker:latest
+    container_name: comfyui
+    restart: unless-stopped
+
+    ports:
+      - "8188:8188"
+
+    volumes:
+      - ./data:/basedir
+      - ./run:/comfy/mnt
+
+    environment:
+      USE_UV: "true"
+      BASE_DIRECTORY: /basedir
+      WANTED_UID: "1000"
+      WANTED_GID: "1000"
+      SECURITY_LEVEL: normal
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
