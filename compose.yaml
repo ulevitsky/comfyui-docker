@@ -7,8 +7,17 @@ services:
       - "8189:8188"
 
     volumes:
-      - ./data:/basedir
-      - ./run:/comfy/mnt
+      - type: bind
+        source: ./data
+        target: /basedir
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./run
+        target: /comfy/mnt
+        bind:
+          create_host_path: false
 
     environment:
       USE_UV: "true"
